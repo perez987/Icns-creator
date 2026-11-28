@@ -16,6 +16,7 @@
 //  Update perez987: v3.8.1 on 19/12/2025 - fix Cmd+N new window state inheritance issue
 //  Update perez987: v3.8.2 on 19/12/2025 - fix Cmd+N new windows opening as tabs instead of separate windows
 //  Update perez987: v4.1.0 on 28/11/2026 - Sparkle updater with "Check for Updates..." menu (Cmd+U)
+//  Update perez987: v4.1.1 on 28/11/2026 - DMG window without background picture, only icons and arrow (Scripts/dmg-arrow.swift)
 
 import AppKit
 import SwiftUI

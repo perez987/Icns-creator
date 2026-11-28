@@ -19,11 +19,11 @@ appcast.xml                        Sparkle update feed (served from raw.githubus
 Scripts/
   release.sh                       Archive, Developer ID sign, notarize, build and notarize the DMG
   publish.sh                       Sparkle-sign the DMG, create the GitHub Release, update appcast.xml and push
+  dmg-arrow.swift                  Draws the DMG window arrow (transparent PNG) at build time for release.sh
 Distribute/                        DMGs built by release.sh (git-ignored)
 Images/                            README screenshots and source artwork
 Xcode-project/
   Icns creator.xcodeproj           Xcode project (scheme: "icns creator")
-  Backgrounds/                     DMG window background (660 × 400 and @2x) used by release.sh
   Icns-creator-Info.plist          Extra Info.plist keys (merged with GENERATE_INFOPLIST_FILE), Sparkle keys
   Icns creator/
     Icns_creatorApp.swift          @main App, AppDelegate, GlobalVariables, window config, menu commands
@@ -85,6 +85,7 @@ Releases are made with the two scripts in `Scripts/` (zsh; adapted from the main
 
 Notes for agents:
 
+- DMG window design: no background picture, so it follows Light/Dark mode; `Scripts/dmg-arrow.swift` draws the arrow as a transparent PNG at build time. The layout (window size, icon size and positions) is set by `WIN_W`, `WIN_H`, `ICON_SIZE`, `ICON_Y`, `APP_X`, `LINK_X` in `release.sh`
 - Names the scripts depend on: scheme `icns creator` (lowercase), target and product `Icns creator`, project `Xcode-project/Icns creator.xcodeproj`, DMG `Icns.creator-<version>.dmg`. If any of these change, update both scripts
 - `publish.sh` needs `appcast.xml` to keep one `<item>` with `<title>`, `<pubDate>`, `sparkle:version`, `shortVersionString`, `minimumSystemVersion`, an `<enclosure .../>` and a `<description>`
 - Never run `release.sh` or `publish.sh` yourself without the user's explicit OK: they submit to Apple's notary service, create a public GitHub Release and push to `main`

@@ -11,10 +11,13 @@
 #   DMG_TOOL=node ./release.sh      choose how the DMG is made (see below)
 #
 # DMG_TOOL:
-#   appdmg (default)  appdmg (npm) with our own background (Xcode-project/Backgrounds/background.png and
-#                     background@2x.png) and icon layout. Writes the window layout (.DS_Store)
+#   appdmg (default)  appdmg (npm) with our own window design (see below). Writes the window layout (.DS_Store)
 #                     directly, without scripting Finder, so it works on Tahoe on Intel.
 #   node              sindresorhus' create-dmg (npm) with its own standard design.
+#
+# Window design (appdmg): no background picture, so Finder's own window colour shows
+# and the window follows Light and Dark mode. Scripts/dmg-arrow.swift draws a grey arrow from
+# the app to Applications on a transparent PNG, made at build time.
 #
 # Needs, all kept OUT of this repository:
 #   - a "Developer ID Application" certificate (team ER43ZD2S4U) in the login keychain
@@ -51,8 +54,11 @@ DIST="$REPO_ROOT/Distribute"
 APP_PATH="$WORK/export/$APP.app"
 DMG_TOOL="${DMG_TOOL:-appdmg}"
 DMG_ONLY="${DMG_ONLY:-0}"
-BG="$XCODE_DIR/Backgrounds/background.png"         # 660 × 400
-BG2="$XCODE_DIR/Backgrounds/background@2x.png"     # 1320 × 800
+
+# DMG window layout, in points; icon x/y are icon centres measured from the top left.
+# Icons sit high so that with Finder's path bar shown the icons and their names still fit.
+WIN_W=600 WIN_H=320 ICON_SIZE=128 ICON_Y=105 APP_X=150 LINK_X=450
+BG="$WORK/arrow/background.png"; BG2="$WORK/arrow/background@2x.png"
 
 # --- Checks ---------------------------------------------------------------------------------
 security find-identity -v -p codesigning | grep -q "$IDENTITY" \
@@ -72,7 +78,6 @@ case "$DMG_TOOL" in
       done
     fi
     (( ${#APPDMG} )) || { echo "appdmg is missing: npm install -g appdmg"; exit 1; }
-    [[ -f "$BG" && -f "$BG2" ]] || { echo "Missing $BG or $BG2"; exit 1; }
     ;;
   node)
     command -v create-dmg >/dev/null \
@@ -169,28 +174,33 @@ echo "==> Building the DMG"
 DMG="$DIST/$ASSET_BASE-$VERSION.dmg"
 rm -f "$DMG"
 
+if [[ "$DMG_TOOL" == appdmg ]]; then
+  # Transparent picture holding only the arrow, drawn between the icons at icon height.
+  # It covers just the top of the window (ICON_Y + 60 points) so it never adds scrolling.
+  rm -rf "$WORK/arrow"
+  mkdir -p "$WORK/arrow"
+  gap=$(( ICON_SIZE / 2 + 30 ))
+  for scale in 1 2; do
+    out="$BG"; (( scale == 2 )) && out="$BG2"
+    xcrun swift "$SCRIPT_DIR/dmg-arrow.swift" "$out" $WIN_W $(( ICON_Y + 60 )) \
+      $(( APP_X + gap )) $(( LINK_X - gap )) $ICON_Y $scale
+  done
+fi
+
 case "$DMG_TOOL" in
   appdmg)
-    # Window 660 × 410 for a 660 × 400 background. The Finder adds 22 points to the
-    # WindowBounds height for the title bar, but the Tahoe title bar is 32 points tall,
-    # so the height is the background height + 10. Measured: bounds 660 × 400 gave a
-    # 660 × 422 window. If the window is smaller than the background, the Finder shows
-    # scroll bars: keep them in step.
-    # 148-point icons at 175 and 465 across (even about the arrow, centred at 320) and 217
-    # down, level with the arrow. The .DS_Store hides the path bar and status bar, but the
-    # Finder applies them globally when a user has turned them on (View menu), and then they
-    # take room from the window.
+    # Icons even about the middle of the window and level with the arrow (see WIN_W etc.).
     # appdmg picks up background@2x.png next to background.png for Retina displays.
     cat > "$WORK/appdmg.json" <<JSON
 {
   "title": "$APP",
   "background": "$BG",
-  "icon-size": 148,
-  "window": { "size": { "width": 660, "height": 410 } },
+  "icon-size": $ICON_SIZE,
+  "window": { "size": { "width": $WIN_W, "height": $WIN_H } },
   "format": "UDZO",
   "contents": [
-    { "x": 175, "y": 217, "type": "file", "path": "$APP_PATH" },
-    { "x": 465, "y": 217, "type": "link", "path": "/Applications" }
+    { "x": $APP_X, "y": $ICON_Y, "type": "file", "path": "$APP_PATH" },
+    { "x": $LINK_X, "y": $ICON_Y, "type": "link", "path": "/Applications" }
   ]
 }
 JSON
