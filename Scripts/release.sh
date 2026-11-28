@@ -51,8 +51,8 @@ DIST="$REPO_ROOT/Distribute"
 APP_PATH="$WORK/export/$APP.app"
 DMG_TOOL="${DMG_TOOL:-appdmg}"
 DMG_ONLY="${DMG_ONLY:-0}"
-BG="$XCODE_DIR/Backgrounds/background.png"         # 600 × 380
-BG2="$XCODE_DIR/Backgrounds/background@2x.png"     # 1200 × 760
+BG="$XCODE_DIR/Backgrounds/background.png"         # 660 × 400
+BG2="$XCODE_DIR/Backgrounds/background@2x.png"     # 1320 × 800
 
 # --- Checks ---------------------------------------------------------------------------------
 security find-identity -v -p codesigning | grep -q "$IDENTITY" \
@@ -171,19 +171,26 @@ rm -f "$DMG"
 
 case "$DMG_TOOL" in
   appdmg)
-    # Window 600 × 380, the size of the background. 148-point icons at 160 and 440 across
-    # (even about the 300-point middle) and 205 down, level with the arrow in the background.
+    # Window 660 × 410 for a 660 × 400 background. The Finder adds 22 points to the
+    # WindowBounds height for the title bar, but the Tahoe title bar is 32 points tall,
+    # so the height is the background height + 10. Measured: bounds 660 × 400 gave a
+    # 660 × 422 window. If the window is smaller than the background, the Finder shows
+    # scroll bars: keep them in step.
+    # 148-point icons at 175 and 465 across (even about the arrow, centred at 320) and 217
+    # down, level with the arrow. The .DS_Store hides the path bar and status bar, but the
+    # Finder applies them globally when a user has turned them on (View menu), and then they
+    # take room from the window.
     # appdmg picks up background@2x.png next to background.png for Retina displays.
     cat > "$WORK/appdmg.json" <<JSON
 {
   "title": "$APP",
   "background": "$BG",
   "icon-size": 148,
-  "window": { "size": { "width": 600, "height": 380 } },
+  "window": { "size": { "width": 660, "height": 410 } },
   "format": "UDZO",
   "contents": [
-    { "x": 160, "y": 205, "type": "file", "path": "$APP_PATH" },
-    { "x": 440, "y": 205, "type": "link", "path": "/Applications" }
+    { "x": 175, "y": 217, "type": "file", "path": "$APP_PATH" },
+    { "x": 465, "y": 217, "type": "link", "path": "/Applications" }
   ]
 }
 JSON

@@ -23,7 +23,7 @@ Distribute/                        DMGs built by release.sh (git-ignored)
 Images/                            README screenshots and source artwork
 Xcode-project/
   Icns creator.xcodeproj           Xcode project (scheme: "icns creator")
-  Backgrounds/                     DMG window background (600 × 380 and @2x) used by release.sh
+  Backgrounds/                     DMG window background (660 × 400 and @2x) used by release.sh
   Icns-creator-Info.plist          Extra Info.plist keys (merged with GENERATE_INFOPLIST_FILE), Sparkle keys
   Icns creator/
     Icns_creatorApp.swift          @main App, AppDelegate, GlobalVariables, window config, menu commands
