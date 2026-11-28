@@ -57,3 +57,6 @@
 "ok" = "OK";
 "language_changed_title" = "Language Changed";
 "language_changed_message" = "Please restart the application\nto apply the new language.";
+
+/* Updates Menu */
+"menu_check_for_updates" = "Check for Updates...";

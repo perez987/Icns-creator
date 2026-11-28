@@ -17,6 +17,8 @@
 		F1F183FD2A84FFE9008913F0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1F183FC2A84FFE9008913F0 /* ContentView.swift */; };
 		F1F183FF2A84FFEA008913F0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F1F183FE2A84FFEA008913F0 /* Assets.xcassets */; };
 		F1F184022A84FFEA008913F0 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F1F184012A84FFEA008913F0 /* Preview Assets.xcassets */; };
+		AA000016000000000016 /* UpdaterController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000017000000000017 /* UpdaterController.swift */; };
+		AA000018000000000018 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = AA000020000000000020 /* Sparkle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -37,6 +39,7 @@
 		F1F183FE2A84FFEA008913F0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F1F184012A84FFEA008913F0 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		F1F184032A84FFEA008913F0 /* Icns_creator.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Icns_creator.entitlements; sourceTree = "<group>"; };
+		AA000017000000000017 /* UpdaterController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdaterController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -44,6 +47,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA000018000000000018 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +69,7 @@
 				AA000006000000000006 /* FileSystemHelpers.swift */,
 				AA000002000000000002 /* IconGenerationService.swift */,
 				AA000004000000000004 /* ImageProcessing.swift */,
+				AA000017000000000017 /* UpdaterController.swift */,
 				AA000008000000000008 /* WindowHelpers.swift */,
 			);
 			path = Model;
@@ -125,6 +130,9 @@
 			dependencies = (
 			);
 			name = "Icns creator";
+			packageProductDependencies = (
+				AA000020000000000020 /* Sparkle */,
+			);
 			productName = "icns creator";
 			productReference = F1F183F72A84FFE9008913F0 /* Icns creator.app */;
 			productType = "com.apple.product-type.application";
@@ -157,6 +165,9 @@
 				it,
 			);
 			mainGroup = F1F183EE2A84FFE9008913F0;
+			packageReferences = (
+				AA000019000000000019 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			productRefGroup = F1F183F82A84FFE9008913F0 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -191,6 +202,7 @@
 				AA000005000000000005 /* FileSystemHelpers.swift in Sources */,
 				AA000007000000000007 /* WindowHelpers.swift in Sources */,
 				D99CEDD82F291CED003E85E3 /* LanguageSelectorView.swift in Sources */,
+				AA000016000000000016 /* UpdaterController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -346,13 +358,13 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 0401;
+				CURRENT_PROJECT_VERSION = 0410;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"icns creator/Preview Content\"";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
-				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
 				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
@@ -377,7 +389,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
-				MARKETING_VERSION = 4.0.1;
+				MARKETING_VERSION = 4.1.0;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.alptugan.icns-creator";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -399,13 +411,13 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 0401;
+				CURRENT_PROJECT_VERSION = 0410;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"icns creator/Preview Content\"";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
-				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
 				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
@@ -430,7 +442,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
-				MARKETING_VERSION = 4.0.1;
+				MARKETING_VERSION = 4.1.0;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.alptugan.icns-creator";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -463,6 +475,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AA000019000000000019 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.9.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AA000020000000000020 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA000019000000000019 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F1F183EF2A84FFE9008913F0 /* Project object */;
 }

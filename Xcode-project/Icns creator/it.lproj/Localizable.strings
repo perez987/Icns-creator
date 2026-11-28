@@ -57,3 +57,6 @@
 "ok" = "Accettare";
 "language_changed_title" = "Lingua modificata";
 "language_changed_message" = "Riavvia l'applicazione\nper applicare la nuova lingua.";
+
+/* Updates Menu */
+"menu_check_for_updates" = "Controlla aggiornamenti...";

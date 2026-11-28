@@ -15,5 +15,15 @@
 	</array>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
+	<key>SUEnableSystemProfiling</key>
+	<false/>
+	<key>SUFeedURL</key>
+	<string>https://raw.githubusercontent.com/perez987/Icns-creator/main/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>ZlKWZcBX5/V65EwhgJe0G+veSzYUiYrpJZL9dLE8vjw=</string>
+	<key>SUScheduledCheckInterval</key>
+	<integer>604800</integer>
 </dict>
 </plist>

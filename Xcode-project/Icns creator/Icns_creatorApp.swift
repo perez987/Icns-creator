@@ -15,6 +15,7 @@
 //  Update perez987: v3.8.0 on 16/12/2025 - quit app when closing window from red button
 //  Update perez987: v3.8.1 on 19/12/2025 - fix Cmd+N new window state inheritance issue
 //  Update perez987: v3.8.2 on 19/12/2025 - fix Cmd+N new windows opening as tabs instead of separate windows
+//  Update perez987: v4.1.0 on 28/11/2026 - Sparkle updater with "Check for Updates..." menu (Cmd+U)
 
 import AppKit
 import SwiftUI
@@ -164,6 +165,7 @@ struct FixedWindowConfigurator: NSViewRepresentable {
 struct icns_creatorApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
+    @StateObject private var updaterController = UpdaterController()
     @State private var isLanguageSelectorPresented = false
 
     var body: some Scene {
@@ -179,8 +181,20 @@ struct icns_creatorApp: App {
         // .defaultPosition(.center)
         .windowResizabilityContentSize()
         .windowStyle(HiddenTitleBarWindowStyle())
-        // Language menu
         .commands {
+            // "Check for Updates..." in the application menu
+            CommandGroup(after: .appInfo) {
+                Button(
+                    NSLocalizedString(
+                        "menu_check_for_updates",
+                        comment: "Check for Updates menu item")
+                ) {
+                    updaterController.checkForUpdates()
+                }
+                .keyboardShortcut("u", modifiers: .command)
+                .disabled(!updaterController.canCheckForUpdates)
+            }
+            // Language menu
             CommandMenu(
                 NSLocalizedString("menu_language", comment: "Language menu")
             ) {

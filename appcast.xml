@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Icns creator</title>
+    <link>https://raw.githubusercontent.com/perez987/Icns-creator/main/appcast.xml</link>
+    <description>Icns creator updates</description>
+    <language>en</language>
+    <item>
+      <title>Version 4.1.0</title>
+      <sparkle:version>0410</sparkle:version>
+      <sparkle:shortVersionString>4.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.5</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/perez987/Icns-creator/releases/tag/4.1.0</sparkle:releaseNotesLink>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 +0000</pubDate>
+      <enclosure
+        url="https://github.com/perez987/Icns-creator/releases/download/4.1.0/Icns.creator-4.1.0.dmg"
+        sparkle:edSignature="REPLACE_WITH_sign_update_SIGNATURE"
+        length="0"
+        type="application/octet-stream"
+      />
+    </item>
+  </channel>
+</rss>
