@@ -45,7 +45,8 @@ These are the changes I've made in this fork:
 - Disabled automatic window tabbing so new windows open separately instead of as tabs
 - Use dropped image directory as default save location. Dialog still allows navigation to any destination; this only sets the initial location
 - The UI design has been updated to make it more modern and user-friendly
-- Preserve PNG alpha in `.icns` and `.iconset` export.
+- Preserve PNG alpha in `.icns` and `.iconset` export
+- Add Sparkle updater system (v4.1.0): `Check for Updates...` menu item in the app menu with `Cmd+U` shortcut, localized into the 5 app languages, and `appcast.xml` feed in the repository root.
 
 ## Features
 
@@ -55,7 +56,30 @@ These are the changes I've made in this fork:
 - iconset folder and individual .icns file generation
 - `.iconset` exports automatically apply Apple-style rounded corners, subtle shadow, and padding to every generated PNG
 - `.icns` styling options for Apple design standards (subtle shadow, corner radius, icon margin area)
-- Localization system with language selector.
+- Localization system with language selector
+- Automatic and manual updates with Sparkle (`Icns creator` > `Check for Updates...` or `Cmd+U`).
+
+## Updates
+
+Starting with version 4.1.0, Icns Creator includes the [Sparkle](https://sparkle-project.org) update framework (v2.x, added via Swift Package Manager).
+
+- The app checks for updates automatically once a week (`SUScheduledCheckInterval` = 604800 seconds)
+- You can check manually from the app menu: `Check for Updates...` (`Cmd+U`)
+- The update feed is [`appcast.xml`](appcast.xml) in the root of this repository, read from `https://raw.githubusercontent.com/perez987/Icns-creator/main/appcast.xml`
+- Updates are verified with an EdDSA signature (`SUPublicEDKey` in `Icns-creator-Info.plist`)
+- The app is sandboxed; Sparkle works thanks to the outgoing network entitlement and the `-spks` / `-spki` mach-lookup exceptions in `Icns_creator.entitlements`, plus `SUEnableInstallerLauncherService` in `Info.plist`.
+
+#### Publishing a new version
+
+1. Increase `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in the Xcode project
+2. Archive, notarize and package the app as `Icns.creator-<version>.dmg`
+3. Sign the DMG with Sparkle's `sign_update` tool (uses the private key stored in the Keychain):
+
+   ```bash
+   ./sign_update Icns.creator-<version>.dmg
+   ```
+4. Add a new `<item>` to `appcast.xml` with the version, the DMG URL, and the `sparkle:edSignature` and `length` values printed by `sign_update`
+5. Create the GitHub release with the DMG and push `appcast.xml` to `main`.
 
 #### Get the Code
 
@@ -74,18 +98,26 @@ cd Icns-creator
 
 #### Building from Command Line
 
+The project has no `Package.swift`, so it is built with `xcodebuild` (included with Xcode). Sparkle is downloaded automatically by Swift Package Manager on the first build.
+
 1. Open Terminal
-2. Navigate to the project directory
-3. Build the project:
- 
+2. Navigate to the Xcode project directory:
+
    ```bash
-   swift build -c release
+   cd Icns-creator/Xcode-project
+   ```
+3. Build the project:
+
+   ```bash
+   xcodebuild -project "Icns creator.xcodeproj" -scheme "icns creator" -configuration Release -derivedDataPath build build
    ```
 4. Run the application:
- 
+
    ```bash
-   .build/release/Icns-creator
+   open "build/Build/Products/Release/Icns creator.app"
    ```
+
+The project is signed with the `Apple Development` identity and the maintainer's team. If you build with your own Apple ID, add `DEVELOPMENT_TEAM=<your team ID>` to the `xcodebuild` command, or `CODE_SIGNING_ALLOWED=NO` for an unsigned local build. A build without signing doesn't keep the sandbox entitlements, so don't use it to test Sparkle updates.
 
 ## Usage for Designers & Developers
 
@@ -148,3 +180,4 @@ If you have any questions, suggestions, or feedback, please feel free to use Iss
 - [x] ~~Update the UI design to make it more modern and user-friendly~~
 - [x] ~~Preserve PNG alpha in .icns and .iconset export~~
 - [x] ~~Unify image preview in both .icns and .iconset tabs.~~
+- [x] ~~Add Sparkle updater system.~~
