@@ -48,6 +48,7 @@ These are the changes I've made in this fork:
 - Preserve PNG alpha in `.icns` and `.iconset` export
 - Add Sparkle updater system (v4.1.0): `Check for Updates...` menu item in the app menu with `Cmd+U` shortcut, localized into the 5 app languages, and `appcast.xml` feed in the repository root
 - Add `release.sh` and `publish.sh` scripts to build, notarize and publish a release and update `appcast.xml`.
+- DMG window without a background picture (v4.1.1): it follows Light and Dark mode and only shows the app and Applications icons with an arrow drawn by `Scripts/dmg-arrow.swift` at build time
 
 ## Features
 
