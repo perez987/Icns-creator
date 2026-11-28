@@ -12,13 +12,13 @@
 		AA000005000000000005 /* FileSystemHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000006000000000006 /* FileSystemHelpers.swift */; };
 		AA000007000000000007 /* WindowHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000008000000000008 /* WindowHelpers.swift */; };
 		AA000009000000000009 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = AA000010000000000010 /* Localizable.strings */; };
+		AA000016000000000016 /* UpdaterController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000017000000000017 /* UpdaterController.swift */; };
+		AA000018000000000018 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = AA000020000000000020 /* Sparkle */; };
 		D99CEDD82F291CED003E85E3 /* LanguageSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D99CEDD72F291CED003E85E3 /* LanguageSelectorView.swift */; };
 		F1F183FB2A84FFE9008913F0 /* Icns_creatorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1F183FA2A84FFE9008913F0 /* Icns_creatorApp.swift */; };
 		F1F183FD2A84FFE9008913F0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1F183FC2A84FFE9008913F0 /* ContentView.swift */; };
 		F1F183FF2A84FFEA008913F0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F1F183FE2A84FFEA008913F0 /* Assets.xcassets */; };
 		F1F184022A84FFEA008913F0 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F1F184012A84FFEA008913F0 /* Preview Assets.xcassets */; };
-		AA000016000000000016 /* UpdaterController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000017000000000017 /* UpdaterController.swift */; };
-		AA000018000000000018 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = AA000020000000000020 /* Sparkle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,6 +31,7 @@
 		AA000013000000000013 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		AA000014000000000014 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		AA000015000000000015 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
+		AA000017000000000017 /* UpdaterController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdaterController.swift; sourceTree = "<group>"; };
 		D99CEDD72F291CED003E85E3 /* LanguageSelectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageSelectorView.swift; sourceTree = "<group>"; };
 		F1451DE52A8EF44700041859 /* Icns-creator-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Icns-creator-Info.plist"; sourceTree = SOURCE_ROOT; };
 		F1F183F72A84FFE9008913F0 /* Icns creator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Icns creator.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -39,7 +40,6 @@
 		F1F183FE2A84FFEA008913F0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F1F184012A84FFEA008913F0 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		F1F184032A84FFEA008913F0 /* Icns_creator.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Icns_creator.entitlements; sourceTree = "<group>"; };
-		AA000017000000000017 /* UpdaterController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdaterController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -358,7 +358,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 0410;
+				CURRENT_PROJECT_VERSION = 0411;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"icns creator/Preview Content\"";
 				ENABLE_APP_SANDBOX = YES;
@@ -389,7 +389,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
-				MARKETING_VERSION = 4.1.0;
+				MARKETING_VERSION = 4.1.1;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.alptugan.icns-creator";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -411,7 +411,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 0410;
+				CURRENT_PROJECT_VERSION = 0411;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"icns creator/Preview Content\"";
 				ENABLE_APP_SANDBOX = YES;
@@ -442,7 +442,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
-				MARKETING_VERSION = 4.1.0;
+				MARKETING_VERSION = 4.1.1;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.alptugan.icns-creator";
 				PRODUCT_NAME = "$(TARGET_NAME)";
