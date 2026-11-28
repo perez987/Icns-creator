@@ -12,3 +12,6 @@ Thumbs.db
 **xcuserdata
 .build/
 Xcode-project/build/
+
+# Release output (built by Scripts/release.sh)
+/Distribute/

@@ -16,9 +16,14 @@ Icns Creator is a native macOS SwiftUI app that converts PNG/JPG/HEIC/TIFF/PSD i
 
 ```
 appcast.xml                        Sparkle update feed (served from raw.githubusercontent.com, main branch)
+Scripts/
+  release.sh                       Archive, Developer ID sign, notarize, build and notarize the DMG
+  publish.sh                       Sparkle-sign the DMG, create the GitHub Release, update appcast.xml and push
+Distribute/                        DMGs built by release.sh (git-ignored)
 Images/                            README screenshots and source artwork
 Xcode-project/
   Icns creator.xcodeproj           Xcode project (scheme: "icns creator")
+  Backgrounds/                     DMG window background (600 × 380 and @2x) used by release.sh
   Icns-creator-Info.plist          Extra Info.plist keys (merged with GENERATE_INFOPLIST_FILE), Sparkle keys
   Icns creator/
     Icns_creatorApp.swift          @main App, AppDelegate, GlobalVariables, window config, menu commands
@@ -72,9 +77,17 @@ Sparkle needs all of these to work in the sandboxed app. Don't remove them:
 
 ## Releasing
 
+Releases are made with the two scripts in `Scripts/` (zsh; adapted from the maintainer's About-This-Hack project):
+
 1. Bump `MARKETING_VERSION` (e.g. `4.1.0`) and `CURRENT_PROJECT_VERSION` (e.g. `0410`) in both the Debug and Release target configurations
-2. The DMG is named `Icns.creator-<version>.dmg` and attached to a GitHub release tagged `<version>`
-3. Sign it with Sparkle's `sign_update` and add an `<item>` to `appcast.xml` with `sparkle:version` = build number, `sparkle:shortVersionString` = marketing version, the enclosure URL, `sparkle:edSignature` and `length`
-4. Never put a fake signature in an appcast entry for a version that has been published: Sparkle clients will fail to install it
+2. `./Scripts/release.sh` builds `Distribute/Icns.creator-<version>.dmg`, signed with Developer ID (team `ER43ZD2S4U`), with the app and the DMG notarized and stapled. It works in `~/Library/Caches/IcnsCreatorRelease`. Options: `DMG_ONLY=1`, `DMG_TOOL=appdmg|node`
+3. `RELEASE_NOTES=$'Change 1\nChange 2' ./Scripts/publish.sh` signs the DMG with Sparkle's `sign_update` (taken from the release DerivedData), creates the GitHub Release `<version>` (no "v"), rewrites the single `<item>` in `appcast.xml`, then commits and pushes it to `main`
+
+Notes for agents:
+
+- Names the scripts depend on: scheme `icns creator` (lowercase), target and product `Icns creator`, project `Xcode-project/Icns creator.xcodeproj`, DMG `Icns.creator-<version>.dmg`. If any of these change, update both scripts
+- `publish.sh` needs `appcast.xml` to keep one `<item>` with `<title>`, `<pubDate>`, `sparkle:version`, `shortVersionString`, `minimumSystemVersion`, an `<enclosure .../>` and a `<description>`
+- Never run `release.sh` or `publish.sh` yourself without the user's explicit OK: they submit to Apple's notary service, create a public GitHub Release and push to `main`
+- Never put a fake signature in an appcast entry for a version that has been published: Sparkle clients will fail to install it
 
 The private EdDSA key lives in the maintainer's Keychain. Never generate a new key pair or change `SUPublicEDKey`.

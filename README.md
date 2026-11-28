@@ -46,7 +46,8 @@ These are the changes I've made in this fork:
 - Use dropped image directory as default save location. Dialog still allows navigation to any destination; this only sets the initial location
 - The UI design has been updated to make it more modern and user-friendly
 - Preserve PNG alpha in `.icns` and `.iconset` export
-- Add Sparkle updater system (v4.1.0): `Check for Updates...` menu item in the app menu with `Cmd+U` shortcut, localized into the 5 app languages, and `appcast.xml` feed in the repository root.
+- Add Sparkle updater system (v4.1.0): `Check for Updates...` menu item in the app menu with `Cmd+U` shortcut, localized into the 5 app languages, and `appcast.xml` feed in the repository root
+- Add `release.sh` and `publish.sh` scripts to build, notarize and publish a release and update `appcast.xml`.
 
 ## Features
 
@@ -71,15 +72,36 @@ Starting with version 4.1.0, Icns Creator includes the [Sparkle](https://sparkle
 
 #### Publishing a new version
 
-1. Increase `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in the Xcode project
-2. Archive, notarize and package the app as `Icns.creator-<version>.dmg`
-3. Sign the DMG with Sparkle's `sign_update` tool (uses the private key stored in the Keychain):
+Two scripts in `Scripts/` automate a release (macOS only; run them from Terminal as `./Scripts/release.sh` or `sh Scripts/release.sh`):
+
+- **`release.sh`** archives a Release build, signs it with Developer ID, notarizes and staples the app, then builds `Distribute/Icns.creator-<version>.dmg` and signs, notarizes and staples the DMG too.
+- **`publish.sh`** signs that DMG for Sparkle, uploads it to a GitHub Release (tag and title `<version>`, as in earlier releases), and updates `appcast.xml` (the feed in `SUFeedURL`) on `main` with the new version, signature and release notes.
+
+What they need, all kept out of the repository:
+
+- A *Developer ID Application* certificate in the login keychain.
+- Notarization credentials saved once with `xcrun notarytool store-credentials "notary-profile" --apple-id <Apple ID> --team-id <team>` (the app-specific password is typed at the prompt, never stored in a file).
+- `appdmg` or `create-dmg` from npm (`npm install -g create-dmg` brings both).
+- The Sparkle EdDSA private key in the keychain, and `gh` signed in (`gh auth login`).
+
+Steps:
+
+1. Raise `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in the project (Sparkle compares the build number, e.g. `4.1.0` → `0410`).
+2. Build the DMG:
 
    ```bash
-   ./sign_update Icns.creator-<version>.dmg
+   ./Scripts/release.sh
    ```
-4. Add a new `<item>` to `appcast.xml` with the version, the DMG URL, and the `sparkle:edSignature` and `length` values printed by `sign_update`
-5. Create the GitHub release with the DMG and push `appcast.xml` to `main`.
+3. Publish it, one change per line:
+
+   ```bash
+   RELEASE_NOTES=$'First change\nSecond change' ./Scripts/publish.sh
+   ```
+
+Options for `release.sh`:
+
+- `DMG_TOOL=appdmg` (default) uses the window background in `Xcode-project/Backgrounds/`; `DMG_TOOL=node` uses the standard design of `create-dmg`.
+- `DMG_ONLY=1` reuses the app notarized in the last full run and only rebuilds the DMG, which is handy for trying DMG layouts.
 
 #### Get the Code
 
