@@ -49,6 +49,7 @@ These are the changes I've made in this fork:
 - Add Sparkle updater system (v4.1.0): `Check for Updates...` menu item in the app menu with `Cmd+U` shortcut, localized into the 5 app languages, and `appcast.xml` feed in the repository root
 - Add `release.sh` and `publish.sh` scripts to build, notarize and publish a release and update `appcast.xml`.
 - DMG window without a background picture (v4.1.1): it follows Light and Dark mode and only shows the app and Applications icons with an arrow drawn by `Scripts/dmg-arrow.swift` at build time
+- New curved DMG arrow with a grey gradient, like the About This Hack DMG, saved in `Xcode-project/Backgrounds/` (`./Scripts/release.sh backgrounds` redraws it)
 
 ## Features
 
@@ -101,7 +102,7 @@ Steps:
 
 Options for `release.sh`:
 
-- `DMG_TOOL=appdmg` (default) uses a window without a background picture (it follows Light and Dark mode) and an arrow drawn by `Scripts/dmg-arrow.swift`; `DMG_TOOL=node` uses the standard design of `create-dmg`.
+- `DMG_TOOL=appdmg` (default) uses a window without a background picture (it follows Light and Dark mode) and the arrow in `Xcode-project/Backgrounds/` drawn by `Scripts/dmg-arrow.swift` (`./Scripts/release.sh backgrounds` redraws it); `DMG_TOOL=node` uses the standard design of `create-dmg`.
 - `DMG_ONLY=1` reuses the app notarized in the last full run and only rebuilds the DMG, which is handy for trying DMG layouts.
 
 #### Get the Code
